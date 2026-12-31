@@ -50,6 +50,59 @@
 
 不需要另装 Node.js。更详细的说明在安装包的 `README.txt` 里。
 
+### 用手机或其他电脑打开（Tailscale）
+
+[Tailscale](https://tailscale.com) 把您自己的设备连成一个私有网络，不用公网地址，也不用改路由器，个人可以免费使用。
+
+1. 在运行 Maestro 的电脑上[安装 Tailscale](https://tailscale.com/download) 并登录。Linux 安装后运行 `sudo tailscale up`，按提示在浏览器里登录。
+2. 在手机或另一台电脑上也安装 Tailscale，**用同一个账号登录**，并保持连接。
+3. 运行安装包里的设置程序（Windows 是 `Maestro-Setup.cmd`，Mac 是 `Maestro-Setup.command`，Linux 是 `./Maestro-Setup.sh`），问到“允许 tailnet 里的设备访问吗”时输入 `y`，然后重新启动 Maestro。
+4. 在手机的浏览器里打开窗口给出的地址，形如 `http://100.x.y.z:7331`。
+
+自己账号的设备不需要令牌。窗口给出的地址里带有访问令牌，不要发给别人。其他电脑也装了 Maestro 并做过第 3 步时，会自动出现在“机器”列表里，在一个页面里一起管理。
+
+打不开时，先确认两边的 Tailscale 都显示已连接，再确认 Maestro 正在运行；Windows 防火墙询问时，要允许 Node.js 访问网络。
+
+### 让 Tailscale 一直在线
+
+**关闭登录到期。** 登录默认 180 天到期，到期后就连不上了。要长期使用，打开 [Tailscale 管理网页的 Machines 一栏](https://console.tailscale.com/admin/machines)，在这台电脑那一行右侧的菜单里选 **Disable key expiry**。每台设备各自有到期时间。
+
+**电脑重启以后**，各系统不一样：
+
+| 系统 | 没有人登录时能不能连上 | 怎么做 |
+|---|---|---|
+| Windows | 默认不能 | 右键点任务栏的 Tailscale 图标，在 Preferences 里选 **Run unattended** |
+| Mac，装的是 Tailscale 应用 | 不能，App Store 版和官网版都一样 | 平时有人用就可以，在它的设置里打开登录后自动启动；没人看管的 Mac 改用命令行版 |
+| Mac，装的是命令行版 | 能 | 见下面 |
+| Linux | 能，是系统服务 | 不用设置 |
+
+Mac 命令行版没有图形界面，适合熟悉终端的人。先退出并删除 Tailscale 应用，装好 [Homebrew](https://brew.sh)，再依次运行：
+
+```bash
+brew install --formula tailscale
+sudo "$(brew --prefix)/bin/tailscaled" install-system-daemon
+sudo tailscale up
+sudo tailscale set --operator=$USER
+```
+
+换过之后再运行一次 Maestro 的设置程序。打开了“文件保险箱”的 Mac，重启后仍要先在本机输入一次密码。
+
+Maestro 自己不会开机启动，电脑重启后要再启动一次。
+
+### 使用 HTTPS
+
+不开 HTTPS 也能正常使用。浏览器只允许 HTTPS 页面使用麦克风，所以要在手机上用语音输入，就需要打开它。
+
+1. 先完成上面的 Tailscale 设置。
+2. 打开 [Tailscale 管理网页的 DNS 一栏](https://console.tailscale.com/admin/dns)，确认 MagicDNS 已启用，在 HTTPS Certificates 处点 **Enable HTTPS**。整个 Tailscale 网络只需要做一次。
+3. 只有 Linux 和 Mac 命令行版需要，做过就不用再做：运行一次 `sudo tailscale set --operator=$USER`，允许当前用户取证书。
+4. 再运行一次设置程序，问到“同时打开 HTTPS 吗”时输入 `y`，然后重新启动 Maestro。（0.3.9 起会问这一项。）
+5. 用域名打开：`https://<机器名>.<tailnet 名>.ts.net:7331`。完整的地址写在网页的“设置 → 交互与通知 → 语音输入”里；没有取到证书时，那里会写明原因。
+
+- 证书由 Tailscale 自动申请和续期，不用购买，也不用在手机上安装。原来的 http 地址照常可用。
+- 用 `100.x.y.z` 打开 HTTPS 会有证书警告，请用域名。
+- 证书会记入公开的证书记录，别人能查到这台机器的域名，但打不开它。机器名里不要有隐私信息。
+
 ## 更新
 
 有新版本时，网页的“设置”会出现红点，点一下即可更新，设置和数据保留；新版本启动不了时会自动换回原来的版本。为此 Maestro 每天向 GitHub 查询一次最新版本，可以在设置文件里关掉。
