@@ -1,6 +1,6 @@
 # Maestro
 
-在一个网页里管理多台电脑上的 AI 编程会话：Claude Code、Codex 和 Antigravity（`agy`）。电脑和手机都能用。
+在一个网页里管理多台电脑上的 AI 编程会话：Claude Code、Codex、Antigravity（`agy`）和 MiniMax Code。电脑和手机都能用。
 
 这个仓库只发布安装包，不含源代码。
 
@@ -9,7 +9,7 @@
 同时开着十几个 AI 会话时，麻烦往往不在 AI 本身：它们散在不同的机器和终端窗口里，有的早就做完了，有的停在一个等您批准的问题上，离开电脑就看不到也管不了。Maestro 解决的就是这件事：
 
 - **一处看全**：所有机器、所有会话的状态在同一个列表里，谁在工作、谁在等您，一眼可见。
-- **用您已有的工具**：Maestro 不替代 Claude Code、Codex 或 agy，而是调用本机已经登录好的命令行工具，沿用它们自己的账号、设置和沙箱。
+- **用您已有的工具**：Maestro 不替代这些命令行工具，而是调用本机已经登录好的命令行工具，沿用它们自己的账号、设置和沙箱。
 - **数据留在自己的机器上**：Maestro 运行在您的电脑上，没有中间服务器，也不收集使用数据。对话仍由各工具按它们自己的方式与各家服务通信。
 - **由您决定**：需要批准的操作逐条显示，由您点同意或拒绝；会自己动手的功能默认关闭，并且有上限。
 
@@ -20,6 +20,7 @@
 - 对话里直接显示工具调用、文件改动、图片、公式和图表。
 - 在网页里批准操作、回答 AI 的提问；AI 忙的时候消息可以排队，也可以定时发送。
 - 批量修改会话的模型，分别设置各工具的默认思考强度。
+- AI 可以请您开一个新会话接手一部分工作，每次都由您确认。
 
 **自动推进**（默认关闭）
 - AI 每次停下时，由另一个模型判断进展，并发出具体的下一步。做完、需要您决定、多次失败或到了上限时停下。
@@ -37,7 +38,7 @@
 
 ## 安装
 
-1. 先安装并登录至少一个 AI 命令行工具：Claude Code、Codex 或 Antigravity。
+1. 先安装并登录至少一个 AI 命令行工具：Claude Code、Codex、Antigravity 或 MiniMax Code。Kimi Code、Qwen Code、CodeBuddy、Qoder、Grok Build、iFlow 和 DeepSeek Harness 装好后也会出现，但还没有用登录后的账号试过。
 2. 打开 [Releases](https://github.com/civerjia/maestro-releases/releases/latest)，在 Assets 里下载自己系统的安装包：
 
    | 系统 | 文件 | 启动 |
@@ -141,4 +142,4 @@ Maestro 自己也要能在重启后启动，见下面一节。
 ## 说明
 
 - 每个版本页面里的“Source code”由 GitHub 自动生成，里面只有这份说明。
-- Maestro 是独立的工具，与 Anthropic、OpenAI、Google 没有隶属关系。
+- Maestro 是独立的工具，与 Anthropic、OpenAI、Google、MiniMax 等厂商没有隶属关系。
